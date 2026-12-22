@@ -2,11 +2,17 @@ name: Generate Snake Animation
 
 on:
   schedule:
-    - cron: "0 */6 * * *"  # Runs every 6 hours
+    - cron: "0 3 * * *"  # Runs once daily at 03:00 UTC (00:00 CLT)
   workflow_dispatch:  # Allow manual trigger
   push:
     branches:
       - main
+    paths:
+      - ".github/workflows/snake.yml"
+
+concurrency:
+  group: generate-snake-animation
+  cancel-in-progress: true
 
 jobs:
   generate:
